@@ -31,4 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
-app.proprtties
+
+### Application Properties ###
+application.properties
+src/main/resources/application.properties
