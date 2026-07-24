@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>New Property</title></head>
+<body>
+    <h1>List a New Property</h1>
+
+    <form method="post" th:action="@{/landlord/properties/new}">
+        <label>Title:</label>
+        <input type="text" name="title" required /><br/>
+
+        <label>Description:</label>
+        <textarea name="description" rows="4"></textarea><br/>
+
+        <label>Location:</label>
+        <input type="text" name="location" required /><br/>
+
+        <label>Type:</label>
+        <select name="type" required>
+            <option th:each="t : ${propertyTypes}" th:value="${t}" th:text="${t}"></option>
+        </select><br/>
+
+        <label>Price (per month):</label>
+        <input type="number" name="price" step="0.01" required /><br/>
+
+        <button type="submit">Create Listing</button>
+    </form>
+
+    <p><a th:href="@{/landlord/properties}">Back to my properties</a></p>
+</body>
+</html>
+
+
+In the same templates folder, create landlord-properties.html and paste the code inside:
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>My Properties</title></head>
+<body>
+    <h1>My Properties</h1>
+
+    <a th:href="@{/landlord/properties/new}">+ List a new property</a>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Available</th>
+        </tr>
+        <tr th:each="p : ${properties}">
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.location}"></td>
+            <td th:text="${p.type}"></td>
+            <td th:text="${p.price}"></td>
+            <td th:text="${p.available}"></td>
+        </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(properties)}">You haven't listed any properties yet.</p>
+</body>
+</html>

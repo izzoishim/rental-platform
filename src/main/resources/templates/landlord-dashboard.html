@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head><title>Landlord Dashboard</title></head>
 <body>
     <h1>Landlord Dashboard</h1>
-    <p>Manage your listings, review applications, and track tenants here.</p>
+    <p><a th:href="@{/landlord/properties}">Manage My Properties</a></p>
 </body>
 </html>
