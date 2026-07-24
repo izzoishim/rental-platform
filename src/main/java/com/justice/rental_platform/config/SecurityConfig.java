@@ -20,6 +20,9 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/register", "/login").permitAll()
+                        .requestMatchers("/landlord/**").hasRole("LANDLORD")
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/tenant/**").hasRole("TENANT")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
