@@ -28,34 +28,3 @@
     <p><a th:href="@{/landlord/properties}">Back to my properties</a></p>
 </body>
 </html>
-
-
-In the same templates folder, create landlord-properties.html and paste the code inside:
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><title>My Properties</title></head>
-<body>
-    <h1>My Properties</h1>
-
-    <a th:href="@{/landlord/properties/new}">+ List a new property</a>
-
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>Title</th>
-            <th>Location</th>
-            <th>Type</th>
-            <th>Price</th>
-            <th>Available</th>
-        </tr>
-        <tr th:each="p : ${properties}">
-            <td th:text="${p.title}"></td>
-            <td th:text="${p.location}"></td>
-            <td th:text="${p.type}"></td>
-            <td th:text="${p.price}"></td>
-            <td th:text="${p.available}"></td>
-        </tr>
-    </table>
-
-    <p th:if="${#lists.isEmpty(properties)}">You haven't listed any properties yet.</p>
-</body>
-</html>

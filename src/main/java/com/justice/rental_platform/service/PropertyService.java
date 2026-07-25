@@ -1,7 +1,6 @@
 package com.justice.rental_platform.service;
 
 import com.justice.rental_platform.model.Property;
-import com.justice.rental_platform.model.User;
 import com.justice.rental_platform.repository.PropertyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -35,5 +34,3 @@ public class PropertyService {
                 .orElseThrow(() -> new IllegalArgumentException("Property not found"));
     }
 }
-
-

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>New Property</title></head>
+<body>
+    <h1>List a New Property</h1>
+
+    <form method="post" th:action="@{/landlord/properties/new}">
+        <label>Title:</label>
+        <input type="text" name="title" required /><br/>
+
+        <label>Description:</label>
+        <textarea name="description" rows="4"></textarea><br/>
+
+        <label>Location:</label>
+        <input type="text" name="location" required /><br/>
+
+        <label>Type:</label>
+        <select name="type" required>
+            <option th:each="t : ${propertyTypes}" th:value="${t}" th:text="${t}"></option>
+        </select><br/>
+
+        <label>Price (per month):</label>
+        <input type="number" name="price" step="0.01" required /><br/>
+
+        <button type="submit">Create Listing</button>
+    </form>
+
+    <p><a th:href="@{/landlord/properties}">Back to my properties</a></p>
+</body>
+</html>
