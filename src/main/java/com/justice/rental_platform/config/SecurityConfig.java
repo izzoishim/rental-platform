@@ -23,6 +23,7 @@ public class SecurityConfig {
                         .requestMatchers("/landlord/**").hasRole("LANDLORD")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/tenant/**").hasRole("TENANT")
+                        .requestMatchers("/register", "/login", "/uploads/**").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")
