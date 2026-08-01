@@ -1,0 +1,45 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Review Applications</title>
+  </head>
+  <body>
+    <h1>Applications on My Properties</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Property</th>
+        <th>Tenant</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Actions</th>
+      </tr>
+      <tr th:each="a : ${applications}">
+        <td th:text="${a.property.title}"></td>
+        <td th:text="${a.tenant.username}"></td>
+        <td th:text="${a.status}"></td>
+        <td th:text="${a.submittedAt}"></td>
+        <td>
+          <form
+            th:if="${a.status.name() == 'PENDING'}"
+            th:action="@{/landlord/applications/{id}/approve(id=${a.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <button type="submit">Approve</button>
+          </form>
+          <form
+            th:if="${a.status.name() == 'PENDING'}"
+            th:action="@{/landlord/applications/{id}/reject(id=${a.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <button type="submit">Reject</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(applications)}">No applications yet.</p>
+  </body>
+</html>

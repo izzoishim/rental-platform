@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>My Applications</title>
+  </head>
+  <body>
+    <h1>My Applications</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Property</th>
+        <th>Status</th>
+        <th>Submitted</th>
+      </tr>
+      <tr th:each="a : ${applications}">
+        <td th:text="${a.property.title}"></td>
+        <td th:text="${a.status}"></td>
+        <td th:text="${a.submittedAt}"></td>
+      </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(applications)}">
+      You haven't applied to any properties yet.
+    </p>
+
+    <p><a th:href="@{/tenant/browse}">Browse more properties</a></p>
+  </body>
+</html>

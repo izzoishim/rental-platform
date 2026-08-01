@@ -49,6 +49,7 @@
         <th>Type</th>
         <th>Price</th>
         <th>Landlord</th>
+        <th>Action</th>
       </tr>
       <tr th:each="p : ${properties}">
         <td th:text="${p.title}"></td>
@@ -56,6 +57,14 @@
         <td th:text="${p.type}"></td>
         <td th:text="${p.price}"></td>
         <td th:text="${p.landlord.username}"></td>
+        <td>
+          <form
+            th:action="@{/tenant/applications/apply/{id}(id=${p.id})}"
+            method="post"
+          >
+            <button type="submit">Apply</button>
+          </form>
+        </td>
       </tr>
     </table>
 
