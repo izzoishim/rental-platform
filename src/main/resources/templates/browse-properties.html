@@ -1,0 +1,66 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Browse Properties</title>
+  </head>
+  <body>
+    <h1>Browse Available Properties</h1>
+
+    <form method="get" th:action="@{/tenant/browse}">
+      <label>Location:</label>
+      <input type="text" name="location" th:value="${selectedLocation}" /><br />
+
+      <label>Type:</label>
+      <select name="type">
+        <option value="">Any</option>
+        <option
+          th:each="t : ${propertyTypes}"
+          th:value="${t}"
+          th:text="${t}"
+          th:selected="${t == selectedType}"
+        ></option></select
+      ><br />
+
+      <label>Min Price:</label>
+      <input
+        type="number"
+        name="minPrice"
+        step="0.01"
+        th:value="${selectedMinPrice}"
+      /><br />
+
+      <label>Max Price:</label>
+      <input
+        type="number"
+        name="maxPrice"
+        step="0.01"
+        th:value="${selectedMaxPrice}"
+      /><br />
+
+      <button type="submit">Search</button>
+    </form>
+
+    <hr />
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Title</th>
+        <th>Location</th>
+        <th>Type</th>
+        <th>Price</th>
+        <th>Landlord</th>
+      </tr>
+      <tr th:each="p : ${properties}">
+        <td th:text="${p.title}"></td>
+        <td th:text="${p.location}"></td>
+        <td th:text="${p.type}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.landlord.username}"></td>
+      </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(properties)}">
+      No properties match your search.
+    </p>
+  </body>
+</html>

@@ -1,10 +1,12 @@
 package com.justice.rental_platform.service;
 
 import com.justice.rental_platform.model.Property;
+import com.justice.rental_platform.model.PropertyType;
 import com.justice.rental_platform.repository.PropertyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -32,5 +34,10 @@ public class PropertyService {
     public Property getPropertyById(Long id) {
         return propertyRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Property not found"));
+    }
+
+    public List<Property> searchProperties(String location, PropertyType type,
+            BigDecimal minPrice, BigDecimal maxPrice) {
+        return propertyRepository.searchAvailable(location, type, minPrice, maxPrice);
     }
 }
