@@ -5,16 +5,23 @@ import com.justice.rental_platform.repository.RentalApplicationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class RentalApplicationService {
 
     private final RentalApplicationRepository applicationRepository;
+    private final TenancyService tenancyService;
+    private final PaymentService paymentService;
 
     @Autowired
-    public RentalApplicationService(RentalApplicationRepository applicationRepository) {
+    public RentalApplicationService(RentalApplicationRepository applicationRepository,
+            TenancyService tenancyService,
+            PaymentService paymentService) {
         this.applicationRepository = applicationRepository;
+        this.tenancyService = tenancyService;
+        this.paymentService = paymentService;
     }
 
     public RentalApplication submitApplication(Property property, User tenant) {
@@ -50,7 +57,16 @@ public class RentalApplicationService {
         RentalApplication app = getById(applicationId);
         app.setStatus(ApplicationStatus.APPROVED);
         app.setReviewedAt(java.time.LocalDateTime.now());
-        return applicationRepository.save(app);
+        applicationRepository.save(app);
+        // Auto-create tenancy: default to a 1-year lease starting today
+        LocalDate startDate = LocalDate.now();
+        LocalDate endDate = startDate.plusYears(1);
+        Tenancy tenancy = tenancyService.createFromApplication(app, startDate, endDate);
+
+        // Generate the first rent payment record
+        paymentService.createFirstPayment(tenancy);
+
+        return app;
     }
 
     public RentalApplication reject(Long applicationId) {

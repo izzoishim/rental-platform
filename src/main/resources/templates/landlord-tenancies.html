@@ -1,0 +1,30 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>My Tenants</title>
+  </head>
+  <body>
+    <h1>My Active Tenants</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Property</th>
+        <th>Tenant</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Monthly Rent</th>
+        <th>Status</th>
+      </tr>
+      <tr th:each="t : ${tenancies}">
+        <td th:text="${t.property.title}"></td>
+        <td th:text="${t.tenant.username}"></td>
+        <td th:text="${t.startDate}"></td>
+        <td th:text="${t.endDate}"></td>
+        <td th:text="${t.monthlyRent}"></td>
+        <td th:text="${t.status}"></td>
+      </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(tenancies)}">No active tenants yet.</p>
+  </body>
+</html>
