@@ -14,6 +14,7 @@
         <th>End</th>
         <th>Monthly Rent</th>
         <th>Status</th>
+        <th>Payments</th>
       </tr>
       <tr th:each="t : ${tenancies}">
         <td th:text="${t.property.title}"></td>
@@ -22,6 +23,9 @@
         <td th:text="${t.endDate}"></td>
         <td th:text="${t.monthlyRent}"></td>
         <td th:text="${t.status}"></td>
+        <td>
+          <a th:href="@{/landlord/payments/tenancy/{tenancyId}(tenancyId=${t.id})}">View Payments</a>
+        </td>
       </tr>
     </table>
 

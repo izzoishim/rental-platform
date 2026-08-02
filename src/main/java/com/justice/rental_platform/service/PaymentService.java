@@ -26,7 +26,9 @@ public class PaymentService {
     }
 
     public List<Payment> getPaymentsByTenancy(Long tenancyId) {
-        return paymentRepository.findByTenancyId(tenancyId);
+        List<Payment> payments = paymentRepository.findByTenancyId(tenancyId);
+        payments.forEach(this::updateOverdueStatus);
+        return payments;
     }
 
     public Payment markAsPaid(Long paymentId) {
@@ -39,5 +41,12 @@ public class PaymentService {
 
     public List<Payment> getOverduePayments() {
         return paymentRepository.findByDueDateBeforeAndStatus(LocalDate.now(), PaymentStatus.PENDING);
+    }
+
+    private void updateOverdueStatus(Payment payment) {
+        if (payment.getStatus() == PaymentStatus.PENDING && payment.getDueDate().isBefore(LocalDate.now())) {
+            payment.setStatus(PaymentStatus.OVERDUE);
+            paymentRepository.save(payment);
+        }
     }
 }

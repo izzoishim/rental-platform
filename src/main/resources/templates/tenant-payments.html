@@ -1,0 +1,32 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>My Payments</title>
+  </head>
+  <body>
+    <div th:replace="~{fragments/nav :: nav}"></div>
+    <h1>My Payment History</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Amount</th>
+        <th>Due Date</th>
+        <th>Paid Date</th>
+        <th>Status</th>
+      </tr>
+      <tr
+        th:each="p : ${payments}"
+        th:style="${p.status.name() == 'OVERDUE'} ? 'background-color:#fdd;' : ''"
+      >
+        <td th:text="${p.amount}"></td>
+        <td th:text="${p.dueDate}"></td>
+        <td th:text="${p.paidDate}"></td>
+        <td th:text="${p.status}"></td>
+      </tr>
+    </table>
+
+    <p th:if="${#lists.isEmpty(payments)}">No payment records yet.</p>
+
+    <p><a th:href="@{/tenant/tenancies}">Back to My Tenancy</a></p>
+  </body>
+</html>
