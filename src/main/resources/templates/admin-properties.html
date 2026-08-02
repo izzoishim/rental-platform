@@ -1,0 +1,49 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Manage Properties</title>
+  </head>
+  <body>
+    <h1>Manage Properties</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Title</th>
+        <th>Landlord</th>
+        <th>Location</th>
+        <th>Price</th>
+        <th>Available</th>
+        <th>Action</th>
+      </tr>
+      <tr th:each="p : ${properties}">
+        <td th:text="${p.title}"></td>
+        <td th:text="${p.landlord.username}"></td>
+        <td th:text="${p.location}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.available}"></td>
+        <td>
+          <form
+            th:if="${p.available}"
+            th:action="@{/admin/properties/{id}/toggle-availability(id=${p.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <input type="hidden" name="available" value="false" />
+            <button type="submit">Deactivate Listing</button>
+          </form>
+          <form
+            th:unless="${p.available}"
+            th:action="@{/admin/properties/{id}/toggle-availability(id=${p.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <input type="hidden" name="available" value="true" />
+            <button type="submit">Reactivate Listing</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+
+    <p><a th:href="@{/admin/dashboard}">Back to dashboard</a></p>
+  </body>
+</html>

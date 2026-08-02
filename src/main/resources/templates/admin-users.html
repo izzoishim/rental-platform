@@ -1,0 +1,65 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <title>Manage Users</title>
+  </head>
+  <body>
+    <h1>Manage Users</h1>
+
+    <table border="1" cellpadding="8">
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Enabled</th>
+        <th>Change Role</th>
+        <th>Account</th>
+      </tr>
+      <tr th:each="u : ${users}">
+        <td th:text="${u.username}"></td>
+        <td th:text="${u.email}"></td>
+        <td th:text="${u.role}"></td>
+        <td th:text="${u.enabled}"></td>
+        <td>
+          <form
+            th:action="@{/admin/users/{id}/role(id=${u.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <select name="role">
+              <option
+                th:each="r : ${roles}"
+                th:value="${r}"
+                th:text="${r}"
+                th:selected="${r == u.role}"
+              ></option>
+            </select>
+            <button type="submit">Update</button>
+          </form>
+        </td>
+        <td>
+          <form
+            th:if="${u.enabled}"
+            th:action="@{/admin/users/{id}/toggle-enabled(id=${u.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <input type="hidden" name="enabled" value="false" />
+            <button type="submit">Disable</button>
+          </form>
+          <form
+            th:unless="${u.enabled}"
+            th:action="@{/admin/users/{id}/toggle-enabled(id=${u.id})}"
+            method="post"
+            style="display: inline"
+          >
+            <input type="hidden" name="enabled" value="true" />
+            <button type="submit">Enable</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+
+    <p><a th:href="@{/admin/dashboard}">Back to dashboard</a></p>
+  </body>
+</html>

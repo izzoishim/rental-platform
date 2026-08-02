@@ -40,4 +40,14 @@ public class PropertyService {
             BigDecimal minPrice, BigDecimal maxPrice) {
         return propertyRepository.searchAvailable(location, type, minPrice, maxPrice);
     }
+
+    public List<Property> getAllProperties() {
+        return propertyRepository.findAll();
+    }
+
+    public Property setAvailability(Long propertyId, boolean available) {
+        Property property = getPropertyById(propertyId);
+        property.setAvailable(available);
+        return propertyRepository.save(property);
+    }
 }
