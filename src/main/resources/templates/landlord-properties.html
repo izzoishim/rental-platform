@@ -10,6 +10,7 @@
 
     <table border="1" cellpadding="8">
       <tr>
+        <th>Photos</th>
         <th>Title</th>
         <th>Location</th>
         <th>Type</th>
@@ -17,6 +18,14 @@
         <th>Available</th>
       </tr>
       <tr th:each="p : ${properties}">
+        <td>
+          <img
+            th:each="img : ${imagesByProperty.get(p.id)}"
+            th:src="@{'/uploads/' + ${img.filename}}"
+            width="80"
+            style="margin-right: 4px"
+          />
+        </td>
         <td th:text="${p.title}"></td>
         <td th:text="${p.location}"></td>
         <td th:text="${p.type}"></td>

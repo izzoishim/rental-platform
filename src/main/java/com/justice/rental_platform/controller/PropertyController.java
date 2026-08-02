@@ -17,6 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @Controller
 @RequestMapping("/landlord/properties")
@@ -29,7 +31,7 @@ public class PropertyController {
 
     @Autowired
     public PropertyController(PropertyService propertyService, UserRepository userRepository,
-                              FileStorageService fileStorageService, ImageRepository imageRepository) {
+            FileStorageService fileStorageService, ImageRepository imageRepository) {
         this.propertyService = propertyService;
         this.userRepository = userRepository;
         this.fileStorageService = fileStorageService;
@@ -39,7 +41,15 @@ public class PropertyController {
     @GetMapping
     public String listMyProperties(Authentication authentication, Model model) {
         User landlord = getCurrentUser(authentication);
-        model.addAttribute("properties", propertyService.getPropertiesByLandlord(landlord.getId()));
+        List<Property> properties = propertyService.getPropertiesByLandlord(landlord.getId());
+
+        Map<Long, List<Image>> imagesByProperty = new HashMap<>();
+        for (Property p : properties) {
+            imagesByProperty.put(p.getId(), imageRepository.findByPropertyId(p.getId()));
+        }
+
+        model.addAttribute("properties", properties);
+        model.addAttribute("imagesByProperty", imagesByProperty);
         return "landlord-properties";
     }
 
